@@ -910,6 +910,22 @@ a {
   aspect-ratio: 1 / 1;
 }
 
+.gallery-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--line-on-light);
+  transition: transform 0.5s var(--ease-editorial);
+}
+
+.slot-wide .gallery-image {
+  aspect-ratio: 16 / 11;
+}
+
+.slot-square .gallery-image {
+  aspect-ratio: 1 / 1;
+}
+
 /* Ajuste de contraste para placeholders de tom claro */
 .gallery-slot:nth-child(2) .slot-placeholder,
 .gallery-slot:nth-child(4) .slot-placeholder,
@@ -918,6 +934,10 @@ a {
 }
 
 .gallery-slot:hover .slot-placeholder {
+  transform: translateY(-4px);
+}
+
+.gallery-slot:hover .gallery-image {
   transform: translateY(-4px);
 }
 

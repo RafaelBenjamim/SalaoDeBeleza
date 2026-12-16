@@ -94,22 +94,25 @@ const SITE = {
   galeria: [
     {
       id: 'foto-1',
-      titulo: 'Liso Espelhado & Leveza',
-      legenda: 'Alinhamento personalizado sem rigidez',
+      titulo: 'Ondas & Brilho Acetinado',
+      legenda: 'Finalização com movimento e brilho',
+      imagem: '/Cabelo.png',
       proporcao: 'tall',
       tom: '#231D19',
     },
     {
       id: 'foto-2',
-      titulo: 'Sessão de Vapor de Ozônio',
-      legenda: 'Terapia capilar e oxigenação',
+      titulo: 'Manicure & Pedicure',
+      legenda: 'Cuidado completo para mãos e pés',
+      imagem: '/PeMao.jpg',
       proporcao: 'wide',
       tom: '#D8CFC2',
     },
     {
       id: 'foto-3',
-      titulo: 'Diagnóstico por Tricoscopia',
-      legenda: 'Análise microscópica antes da química',
+      titulo: 'Tranças & Finalização',
+      legenda: 'Penteado com acabamento artesanal',
+      imagem: '/Cabelo2.png',
       proporcao: 'square',
       tom: '#1E1A17',
     },
@@ -117,6 +120,7 @@ const SITE = {
       id: 'foto-4',
       titulo: 'Brilho Acetinado',
       legenda: 'Reposição lipídica pós-mechas',
+      imagem: null,
       proporcao: 'square',
       tom: '#C9B99F',
     },
@@ -124,6 +128,7 @@ const SITE = {
       id: 'foto-5',
       titulo: 'Espaço Tibery',
       legenda: 'Atendimento individualizado e acolhedor',
+      imagem: null,
       proporcao: 'wide',
       tom: '#2B241F',
     },
@@ -133,6 +138,7 @@ const SITE = {
       legenda: 'Cuidado completo em um só lugar',
       proporcao: 'tall',
       tom: '#DDD4C7',
+      imagem: null,
     },
   ],
   endereco: {
@@ -507,7 +513,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. GALERIA EDITORIAL COM PLACEHOLDERS PARA FOTOS REAIS */}
+        {/* 3. GALERIA EDITORIAL */}
         <section id="galeria" className="gallery-section" data-reveal>
           <div className="container">
             <div className="section-header-asymmetric">
@@ -527,11 +533,14 @@ export default function App() {
                   className={`gallery-slot slot-${foto.proporcao}`}
                   style={{ '--slot-bg': foto.tom }}
                 >
-                  {/* Substitua este bloco <div className="slot-placeholder"> pela tag <img src="..." alt={foto.titulo} /> */}
-                  <div className="slot-placeholder" role="img" aria-label={`Espaço reservado para foto: ${foto.titulo}`}>
-                    <span className="slot-index">0{index + 1}</span>
-                    <span className="slot-hint">Espaço para foto real</span>
-                  </div>
+                  {foto.imagem ? (
+                    <img className="gallery-image" src={foto.imagem} alt={foto.titulo} />
+                  ) : (
+                    <div className="slot-placeholder" role="img" aria-label={`Espaço reservado para foto: ${foto.titulo}`}>
+                      <span className="slot-index">0{index + 1}</span>
+                      <span className="slot-hint">Espaço para foto real</span>
+                    </div>
+                  )}
                   <figcaption className="slot-caption">
                     <strong>{foto.titulo}</strong>
                     <span>{foto.legenda}</span>
